@@ -93,6 +93,11 @@
     @media(max-width:700px){#evidence .table-wrap{overflow:visible;margin:0;border:0;background:transparent}#evidence table,#evidence tbody,#evidence tr,#evidence td{display:block;width:100%;min-width:0}#evidence thead{display:none}#evidence tr{margin-bottom:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}#evidence td{padding:7px 0;border:0;border-top:1px solid var(--line);font-size:12px;line-height:18px}#evidence td:first-child{padding:0 0 9px;border-top:0}#evidence td:not(:first-child){display:flex;align-items:center;justify-content:space-between;gap:12px}#evidence td:not(:first-child):before{content:attr(data-label);color:var(--muted);font-size:11px}#evidence .cell-main{font-size:13px}#evidence .cell-sub{font-size:11px}}
     @media(max-width:700px){#findings .table-wrap{overflow:visible;margin:0;border:0;background:transparent}#findings table,#findings tbody,#findings tr,#findings td{display:block;width:100%;min-width:0}#findings thead{display:none}#findings tr{margin-bottom:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}#findings td{padding:7px 0;border:0;border-top:1px solid var(--line);font-size:12px;line-height:18px}#findings td:first-child{padding:0 0 9px;border-top:0}#findings td:not(:first-child){display:flex;align-items:center;justify-content:space-between;gap:12px}#findings td:not(:first-child):before{content:attr(data-label);color:var(--muted);font-size:11px}#findings .cell-main{font-size:13px}#findings .cell-sub{font-size:11px}}
     .topbar .brand{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:23px;letter-spacing:-.035em;gap:9px;white-space:nowrap}.brand-logo{width:32px;height:26px;object-fit:contain;flex-shrink:0}@media(max-width:700px){.topbar .brand{font-size:21px;gap:7px}.brand-logo{width:28px;height:24px}}
+
+    /* Stop vertical boundary effects while keeping normal scrolling available. */
+    @media screen and (max-width: 900px), screen and (display-mode: standalone) {
+      html, body, dialog, .modal { overscroll-behavior-y: none; }
+    }
   </style>
 </head>
 <body>
