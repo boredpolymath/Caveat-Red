@@ -32,6 +32,17 @@ test('original workspace navigation preserves the established primary views', as
   }
 });
 
+test('research tabs fit the narrow phone viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/');
+  await page.getByRole('navigation', { name: 'Mobile workspace' }).getByRole('button', { name: 'Research' }).click();
+  const tabs = page.locator('#claims .workspace-tabs');
+  await expect(tabs).toBeVisible();
+  expect(await tabs.evaluate(element => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1);
+  await tabs.getByRole('button', { name: 'Contradictions' }).click();
+  await expect(page.getByRole('heading', { name: 'Contradictions' })).toBeVisible();
+});
+
 test('original first-run layout matches the approved visual baseline @visual', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveScreenshot('original-first-run.png', { fullPage: true, maxDiffPixelRatio: 0.02 });
