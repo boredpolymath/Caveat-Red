@@ -18,4 +18,4 @@ jobs:
       - name: Check manifest and service worker
         run: |
           curl --fail --location --retry 3 --max-time 30 --silent --show-error https://boredpolymath.github.io/Caveat-Red/manifest.webmanifest | grep -q 'Caveat Red'
-          curl --fail --location --retry 3 --max-time 30 --silent --show-error https://boredpolymath.github.io/Caveat-Red/sw.js | grep -q 'caveat-red-v'
+          curl --fail --location --retry 3 --max-time 30 --silent --show-error https://boredpolymath.github.io/Caveat-Red/sw.js | grep -q 'caveat-red:'
