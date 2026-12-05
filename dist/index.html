@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#bf3b3b">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://boredpolymath-analytics-bridge.boredpolymathstudios.chatgpt.site">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <meta name="description" content="Caveat Red — a private, local-first due diligence workspace.">
@@ -100,6 +100,8 @@
       html, body, dialog, .modal { overscroll-behavior-y: none; }
     }
   </style>
+  <link rel="stylesheet" href="./analytics.css">
+  <script src="./analytics.js" data-app="Caveat-Red" data-bridge-url="https://boredpolymath-analytics-bridge.boredpolymathstudios.chatgpt.site/gtm-bridge" defer></script>
 </head>
 <body>
   <header class="topbar"><div class="brand"><img class="brand-logo" src="assets/annotation.svg" alt="">Caveat Red</div><div class="top-search"><button class="header-command" id="commandButton">Search <kbd>⌘ J</kbd></button></div><div class="top-actions"><span class="saved" id="syncStatus">Saved locally</span></div></header>

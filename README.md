@@ -4,7 +4,7 @@ Caveat Red is a local-first workspace for internal commercial and investment due
 
 ## v1 promise
 
-- Runs entirely in one browser profile: no account, collaboration, hosted backup, telemetry, server sync, or source-document upload.
+- Runs entirely in one browser profile: no account, collaboration, hosted backup, server sync, or source-document upload.
 - Stores citations and investigator notes only. It does not store attachment contents.
 - Supports current and previous major Chrome, Safari, Firefox, and Edge releases. It is an installable PWA when served over HTTPS.
 - Produces a JSON backup, a Markdown working report, and a print-to-PDF layout.
@@ -14,7 +14,7 @@ Do not store credentials, highly sensitive personal data, or privileged material
 
 ## Run locally
 
-Running the app requires Python 3.9+ only. Full QA also requires Node 24.21.0 and the committed npm lockfile; there are no third-party runtime dependencies.
+Running the app requires Python 3.9+ only. Full QA also requires Node 24.21.0 and the committed npm lockfile; the core workspace uses browser APIs. The hosted app can count app opens only when you enable analytics.
 
 ```sh
 make build
