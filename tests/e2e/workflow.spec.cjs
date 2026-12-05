@@ -47,3 +47,20 @@ test('original first-run layout matches the approved visual baseline @visual', a
   await page.goto('/');
   await expect(page).toHaveScreenshot('original-first-run.png', { fullPage: true, maxDiffPixelRatio: 0.02 });
 });
+
+test('workspace text stays literal in records, reports, and saved investigations', async ({ page }) => {
+  const investigation = 'R&D <review> "Q4"';
+  const finding = 'Expected <review> & evidence';
+  await createInvestigation(page, investigation);
+  await page.locator('#overviewPrimaryAction').click();
+  await page.locator('#fTitle').fill(finding);
+  await page.locator('#fDescription').fill('Review the literal <review> label.');
+  await page.getByRole('button', { name: 'Save finding' }).click();
+  await expect(page.locator('#priorityList').getByText(finding, { exact: true })).toBeVisible();
+  await expect(page.locator('#reportCompanyTitle')).toContainText(investigation);
+  await expect(page.locator('#investigationSelect')).toHaveValue(investigation);
+  await expect(page.locator('review')).toHaveCount(0);
+  expect(await page.evaluate(() => window.name)).toBe('');
+  await page.reload();
+  await expect(page.locator('#priorityList').getByText(finding, { exact: true })).toBeVisible();
+});
